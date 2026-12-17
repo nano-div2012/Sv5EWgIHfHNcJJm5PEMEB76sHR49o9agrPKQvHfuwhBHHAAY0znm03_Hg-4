@@ -1,6 +1,14 @@
 {
-  "appName": "Web App",
-  "packageName": "com.example.webapp",
+  "appName": "Lock location",
+  "packageName": "com.web2apk.locklocationpksl",
   "orientation": "auto",
-  "permissions": ["internet", "network_state"]
+  "permissions": [
+    "notification",
+    "camera",
+    "location",
+    "file_manager",
+    "bluetooth",
+    "wifi_state",
+    "wake_lock"
+  ]
 }

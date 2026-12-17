@@ -1,11 +1,36 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CART3R | Nearby Location PRO</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/style.css">
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
-</body>
-</html>
+<body>
+<header><div><b>CART3R.JAILBREAK</b><small>NEARBY LOCATION FINDER PRO</small></div><span id="connection">OFFLINE</span></header>
+<nav><button class="tab active" data-tab="share">Berbagi Lokasi</button><button class="tab" data-tab="view">Lihat Sesi</button><button class="tab" data-tab="admin">Admin</button></nav>
+<main>
+<section id="share" class="panel tab-panel active">
+<h1>Berbagi lokasi langsung</h1><p class="muted">Pemilik perangkat memulai sesi dan menyetujui akses GPS. Kode sesi hanya dibagikan kepada penerima tepercaya.</p>
+<label>Nomor referensi (label saja)<input id="phone" value="+60 12 390 1691" maxlength="32"></label>
+<label>Nama perangkat<input id="device" value="Perangkat saya" maxlength="60"></label>
+<button id="start">Mulai berbagi lokasi</button><button id="stop" class="secondary" disabled>Hentikan berbagi</button>
+<div id="ownerStatus" class="notice">Belum ada sesi aktif.</div>
+<div id="shareCodeWrap" hidden><label>Kode sesi<input id="shareCode" readonly></label><button id="copyCode" class="secondary">Salin kode sesi</button></div>
+</section>
+<section id="view" class="panel tab-panel">
+<h1>Lihat lokasi yang dibagikan</h1><p class="muted">Masukkan kode sesi yang diberikan pemilik perangkat.</p>
+<label>Kode sesi<input id="viewerCode" placeholder="Contoh: A1B2C3D4"></label><button id="joinView">Hubungkan ke sesi</button>
+<div id="viewerStatus" class="notice">Belum terhubung.</div>
+</section>
+<section id="admin" class="panel tab-panel">
+<h1>Admin dashboard</h1><p class="muted">Masukkan token admin dari file .env. Jangan bagikan token ini.</p>
+<label>Token admin<input id="adminToken" type="password" placeholder="ADMIN_TOKEN"></label><button id="loadAdmin">Muat sesi</button>
+<div id="adminStatus" class="notice">Dashboard menunggu autentikasi.</div><div id="sessions"></div>
+</section>
+<section class="panel"><div class="map-heading"><h2>Peta</h2><span>Radius publik 5 km</span></div><div id="map"></div><div id="coords" class="muted">Koordinat belum tersedia.</div></section>
+<section class="panel"><h2>Tempat publik terdekat</h2><button id="nearby" class="secondary">Cari tempat publik dalam 5 km</button><div id="places" class="muted">Aktifkan GPS atau hubungkan ke sesi terlebih dahulu.</div></section>
+</main>
+<footer>Lokasi hanya dibagikan saat sesi aktif. Sesi otomatis kedaluwarsa sesuai konfigurasi server.</footer>
+<script src="/socket.io/socket.io.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js"></script>
+</body></html>
